@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AI 학습 플래너</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Fade-in animation */
+      .fade-in {
+        opacity: 0;
+        animation: fadeInEffect 0.9s forwards;
+      }
+      @keyframes fadeInEffect {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- 상단: 환영 메시지 -->
+    <header class="w-full py-8">
+      <div class="max-w-xl mx-auto">
+        <div class="bg-white rounded-xl shadow-lg px-8 py-6 flex flex-col items-center">
+          <h1 class="text-2xl font-bold text-gray-900 mb-1">AI 학습 플래너에 오신 걸 환영해요!</h1>
+          <p class="text-gray-500 text-center">오늘 학습 내용을 입력하면 AI가 복습 플랜을 제시해 드려요.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 중앙: 텍스트 입력 + 버튼 -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4">
+      <div class="w-full max-w-xl">
+        <div class="bg-white rounded-xl shadow-lg px-8 py-8 flex flex-col space-y-4">
+          <label for="study-input" class="font-semibold text-gray-700">오늘 공부한 내용을 자유롭게 입력해 주세요.</label>
+          <textarea id="study-input" rows="6" class="w-full rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 p-4 resize-none text-gray-800 bg-gray-50 text-base" placeholder="예시: 수학 미적분 2단원, 영어 단어 20개 외우기 등"></textarea>
+          <button
+            id="analyze-btn"
+            class="w-full mt-2 bg-blue-600 text-white font-semibold py-3 rounded-lg shadow transition hover:bg-blue-700 flex items-center justify-center gap-2"
+            type="button"
+          >
+            <span id="analyze-btn-text">분석하기</span>
+            <svg id="analyze-btn-spinner" class="animate-spin h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 하단: 3개의 요약 카드 -->
+    <section class="w-full max-w-4xl mx-auto mt-10 mb-8 px-4">
+      <div class="flex flex-col gap-4 md:flex-row md:gap-6 transition-all">
+        <!-- 복습 분량 카드 -->
+        <div class="flex-1 bg-white rounded-xl shadow-lg px-6 py-6 flex flex-col items-center min-h-[110px]">
+          <span class="text-blue-500 font-bold text-lg mb-2">내일의 복습 분량</span>
+          <span id="card-review" class="text-gray-400 text-base transition-opacity">분석 대기 중...</span>
+        </div>
+        <!-- 핵심 키워드 카드 -->
+        <div class="flex-1 bg-white rounded-xl shadow-lg px-6 py-6 flex flex-col items-center min-h-[110px]">
+          <span class="text-green-500 font-bold text-lg mb-2">핵심 키워드</span>
+          <span id="card-keywords" class="text-gray-400 text-base transition-opacity">분석 대기 중...</span>
+        </div>
+        <!-- 학습 연속기록(스트릭) 카드 -->
+        <div class="flex-1 bg-white rounded-xl shadow-lg px-6 py-6 flex flex-col items-center min-h-[110px]">
+          <span class="text-purple-500 font-bold text-lg mb-2">학습 연속 기록</span>
+          <span id="card-streak" class="text-gray-400 text-base transition-opacity">분석 대기 중...</span>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const btn = document.getElementById('analyze-btn');
+      const btnText = document.getElementById('analyze-btn-text');
+      const btnSpinner = document.getElementById('analyze-btn-spinner');
+
+      const cardReview = document.getElementById('card-review');
+      const cardKeywords = document.getElementById('card-keywords');
+      const cardStreak = document.getElementById('card-streak');
+
+      function showLoading() {
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+        btnSpinner.classList.remove('hidden');
+        btnText.textContent = '분석 중';
+      }
+
+      function hideLoading() {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        btnSpinner.classList.add('hidden');
+        btnText.textContent = '분석하기';
+      }
+
+      function fadeInReplace(el, newText) {
+        el.classList.remove('fade-in');
+        el.style.opacity = 0;
+        setTimeout(() => {
+          el.textContent = newText;
+          el.classList.add('fade-in');
+        }, 70);
+      }
+
+      btn.addEventListener('click', () => {
+        showLoading();
+        // Dummy analysis delay
+        setTimeout(() => {
+          fadeInReplace(cardReview, "내일 복습: 변수와 자료형");
+          fadeInReplace(cardKeywords, "#Python #코딩기초");
+          fadeInReplace(cardStreak, "🔥 3일째 열공 중");
+          hideLoading();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
